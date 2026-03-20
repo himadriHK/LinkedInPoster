@@ -1,0 +1,95 @@
+2026-03-11 12:02:33,327 - __main__ - INFO - ==================================================
+2026-03-11 12:02:33,328 - __main__ - INFO - LinkedIn Content Orchestrator Started
+2026-03-11 12:02:33,328 - __main__ - INFO - ==================================================
+2026-03-11 12:02:33,328 - orchestrator - ERROR - Failed to initialize orchestrator: type object 'Config' has no attribute 'validate'
+2026-03-11 12:02:33,329 - __main__ - ERROR - Fatal error: type object 'Config' has no attribute 'validate'
+Traceback (most recent call last):
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\main.py", line 44, in main
+    orchestrator = LiveLinkInOrchestrator()
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\src\orchestrator.py", line 25, in __init__
+    Config.validate()
+    ^^^^^^^^^^^^^^^
+AttributeError: type object 'Config' has no attribute 'validate'
+2026-03-11 12:02:56,167 - __main__ - INFO - ==================================================
+2026-03-11 12:02:56,167 - __main__ - INFO - LinkedIn Content Orchestrator Started
+2026-03-11 12:02:56,167 - __main__ - INFO - ==================================================
+2026-03-11 12:02:56,168 - orchestrator - ERROR - Failed to initialize orchestrator: LiveLinkInOrchestrator.getLinkedInCredentials() takes 0 positional arguments but 1 was given
+2026-03-11 12:02:56,168 - __main__ - ERROR - Fatal error: LiveLinkInOrchestrator.getLinkedInCredentials() takes 0 positional arguments but 1 was given
+Traceback (most recent call last):
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\main.py", line 44, in main
+    orchestrator = LiveLinkInOrchestrator()
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\src\orchestrator.py", line 28, in __init__
+    access_token,person_urn=self.getLinkedInCredentials()
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: LiveLinkInOrchestrator.getLinkedInCredentials() takes 0 positional arguments but 1 was given
+2026-03-11 12:05:35,099 - __main__ - INFO - ==================================================
+2026-03-11 12:05:35,100 - __main__ - INFO - LinkedIn Content Orchestrator Started
+2026-03-11 12:05:35,100 - __main__ - INFO - ==================================================
+2026-03-11 12:05:35,101 - orchestrator - ERROR - Failed to initialize orchestrator: type object 'Config' has no attribute 'ClientId'
+2026-03-11 12:05:35,101 - __main__ - ERROR - Fatal error: type object 'Config' has no attribute 'ClientId'
+Traceback (most recent call last):
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\main.py", line 44, in main
+    orchestrator = LiveLinkInOrchestrator()
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\src\orchestrator.py", line 28, in __init__
+    access_token,person_urn=self.getLinkedInCredentials()
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\Himadri.Kumbhakar\GenAi_Projects\LinkedInPoster\src\orchestrator.py", line 41, in getLinkedInCredentials
+    authApi=LinkedInAuth(Config.ClientId,Config.ClientSecret)
+                         ^^^^^^^^^^^^^^^
+AttributeError: type object 'Config' has no attribute 'ClientId'
+2026-03-11 12:06:46,377 - __main__ - INFO - ==================================================
+2026-03-11 12:06:46,378 - __main__ - INFO - LinkedIn Content Orchestrator Started
+2026-03-11 12:06:46,378 - __main__ - INFO - ==================================================
+2026-03-11 12:06:46,379 - linkedin_api - INFO - Generated authorization URL: https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=86hm2hvuq3urld&redirect_uri=http%3A%2F%2Flocalhost%3A8000%2Fcallback&scope=w_member_social+openid+profile+email
+2026-03-11 12:07:20,602 - linkedin_api - INFO - Successfully extracted authorization code
+2026-03-11 12:07:21,232 - linkedin_api - INFO - Successfully obtained access token (expires in 5183999 seconds)
+2026-03-11 12:07:22,311 - linkedin_api - INFO - Successfully retrieved Person URN: urn:li:person:6kjXp3hYXv
+2026-03-11 12:07:22,313 - orchestrator - INFO - Orchestrator initialized successfully
+2026-03-11 12:07:22,314 - orchestrator - INFO - Starting LinkedIn Content Orchestrator in interactive mode
+2026-03-11 12:07:33,093 - orchestrator - INFO - Running content posting workflow once...
+2026-03-11 12:07:33,094 - orchestrator - INFO - Fetching latest AI news...
+2026-03-11 12:07:33,898 - ai_news_fetcher - INFO - Fetched 49 articles for topic: AI
+2026-03-11 12:07:34,330 - ai_news_fetcher - INFO - Fetched 5 articles for topic: machine learning
+2026-03-11 12:07:34,721 - ai_news_fetcher - INFO - Fetched 0 articles for topic: neural networks
+2026-03-11 12:07:35,146 - ai_news_fetcher - INFO - Fetched 1 articles for topic: large language models
+2026-03-11 12:07:35,536 - ai_news_fetcher - INFO - Fetched 0 articles for topic: deep learning
+2026-03-11 12:07:35,537 - orchestrator - INFO - Selected article: Groq reportedly urges Samsung to expand wafer production as AI chip demand surges
+2026-03-11 12:07:35,537 - orchestrator - INFO - Fetching image from article...
+2026-03-11 12:07:36,142 - image_generator - ERROR - Error fetching image from https://img.digitimes.com/newsshow/20260310pd236_files/2_b.jpg: HTTPSConnectionPool(host='img.digitimes.com', port=443): Max retries exceeded with url: /newsshow/20260310pd236_files/2_b.jpg (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:07:36,143 - orchestrator - INFO - Generating synthetic image...
+2026-03-11 12:07:36,218 - image_generator - INFO - Generated image: generated_images/ai_post_20260311_120736.png
+2026-03-11 12:07:36,219 - orchestrator - INFO - Uploading image to LinkedIn...
+2026-03-11 12:07:36,616 - linkedin_api - ERROR - Error registering image upload: HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /v2/assets?action=registerUpload (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:07:36,617 - linkedin_api - ERROR - Failed to register image upload
+2026-03-11 12:07:36,617 - orchestrator - INFO - Creating article link post...
+2026-03-11 12:07:37,021 - linkedin_api - ERROR - Request error (attempt 1): HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /v2/ugcPosts (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:07:39,461 - linkedin_api - ERROR - Request error (attempt 2): HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /v2/ugcPosts (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:07:41,905 - linkedin_api - ERROR - Request error (attempt 3): HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /v2/ugcPosts (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:07:41,905 - orchestrator - ERROR - Failed to create any post
+2026-03-11 12:09:35,847 - __main__ - INFO - Application interrupted by user
+2026-03-11 12:09:41,709 - __main__ - INFO - ==================================================
+2026-03-11 12:09:41,709 - __main__ - INFO - LinkedIn Content Orchestrator Started
+2026-03-11 12:09:41,710 - __main__ - INFO - ==================================================
+2026-03-11 12:09:41,711 - linkedin_api - INFO - Generated authorization URL: https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=86hm2hvuq3urld&redirect_uri=http%3A%2F%2Flocalhost%3A8000%2Fcallback&scope=w_member_social+openid+profile+email
+2026-03-11 12:09:57,213 - linkedin_api - INFO - Successfully extracted authorization code
+2026-03-11 12:09:57,832 - linkedin_api - INFO - Successfully obtained access token (expires in 5183999 seconds)
+2026-03-11 12:09:58,772 - linkedin_api - INFO - Successfully retrieved Person URN: urn:li:person:6kjXp3hYXv
+2026-03-11 12:09:58,774 - orchestrator - INFO - Orchestrator initialized successfully
+2026-03-11 12:09:58,775 - orchestrator - INFO - Starting LinkedIn Content Orchestrator in interactive mode
+2026-03-11 12:10:01,659 - orchestrator - INFO - Running content posting workflow once...
+2026-03-11 12:10:01,659 - orchestrator - INFO - Fetching latest AI news...
+2026-03-11 12:10:02,370 - ai_news_fetcher - INFO - Fetched 49 articles for topic: AI
+2026-03-11 12:10:02,773 - ai_news_fetcher - INFO - Fetched 5 articles for topic: machine learning
+2026-03-11 12:10:03,179 - ai_news_fetcher - INFO - Fetched 0 articles for topic: neural networks
+2026-03-11 12:10:03,591 - ai_news_fetcher - INFO - Fetched 1 articles for topic: large language models
+2026-03-11 12:10:03,984 - ai_news_fetcher - INFO - Fetched 0 articles for topic: deep learning
+2026-03-11 12:10:03,984 - orchestrator - INFO - Selected article: Groq reportedly urges Samsung to expand wafer production as AI chip demand surges
+2026-03-11 12:10:03,985 - orchestrator - INFO - Fetching image from article...
+2026-03-11 12:10:04,292 - image_generator - INFO - Saved image from https://img.digitimes.com/newsshow/20260310pd236_files/2_b.jpg to generated_images/ai_post_20260311_121004.png
+2026-03-11 12:10:04,294 - orchestrator - INFO - Uploading image to LinkedIn...
+2026-03-11 12:10:04,777 - linkedin_api - INFO - Registered upload with asset: urn:li:digitalmediaAsset:D5622AQH1dENrBPGfSA
+2026-03-11 12:10:05,238 - linkedin_api - ERROR - Error uploading image file: HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /dms-uploads/sp/v2/D5622AQH1dENrBPGfSA/uploaded-image/B56Zzbn7x_KAAA-/0?ca=vector_feedshare&cn=uploads&iri=B01-86&sync=0&v=beta&ut=1Oqdtw7qpMYY81 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1028)')))
+2026-03-11 12:10:05,239 - linkedin_api - ERROR - Failed to upload image file
+2026-03-11 12:10:05,239 - orchestrator - INFO - Creating article link post...
+2026-03-11 12:10:06,000 - linkedin_api - INFO - Post created successfully with ID: urn:li:share:7437386853508423680
+2026-03-11 12:15:52,407 - __main__ - INFO - Application interrupted by user
